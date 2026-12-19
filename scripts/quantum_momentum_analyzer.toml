@@ -1,0 +1,388 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Indicator / Strategy / Library Settings
+
+[script]
+#overlay = false
+#format = "inherit"
+#precision =
+#scale =
+#pyramiding = 1
+#calc_on_order_fills = false
+#calc_on_every_tick = false
+#calc_on_every_history_tick = false
+#max_bars_back = 0
+#timeframe =
+#timeframe_gaps = true
+#explicit_plot_zorder = false
+#max_lines_count = 500
+#max_labels_count = 200
+#max_boxes_count = 200
+#calc_bars_count = 0
+#max_polylines_count = 50
+#dynamic_requests = false
+#behind_chart = true
+#backtest_fill_limits_assumption = 0
+#default_qty_type = "percent_of_equity"
+#default_qty_value = 100
+#initial_capital = 100000
+#currency = "NONE"
+#slippage = 0
+#commission_type = "percent"
+#commission_value = 0.0
+#process_orders_on_close = false
+#close_entries_rule = "FIFO"
+#margin_long = 100.0
+#margin_short = 100.0
+#risk_free_rate = 2.0
+#use_bar_magnifier = true
+#fill_orders_on_standard_ohlc = false
+
+# Input Settings
+
+[inputs.rsiLength]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 14
+#      title: "RSI Length"
+#     minval: 2
+#     maxval: 50
+#      group: " Configuration"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.rsiSmoothing]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 3
+#      title: "RSI Smoothing"
+#     minval: 1
+#     maxval: 10
+#      group: " Configuration"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.obLevel]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 70
+#      title: "Overbought Level"
+#     minval: 60
+#     maxval: 90
+#      group: " Configuration"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.osLevel]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 30
+#      title: "Oversold Level"
+#     minval: 10
+#     maxval: 40
+#      group: " Configuration"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.useVolumeWeight]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Volume-Weighted RSI"
+#      group: " Configuration"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.volWeightLength]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 20
+#      title: "Volume Weight Length"
+#     minval: 5
+#     maxval: 50
+#      group: " Configuration"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.regimeLookback]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 50
+#      title: "Regime Lookback"
+#     minval: 20
+#     maxval: 200
+#      group: "Quantum Regime Detection"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.regimeThresh]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 5.0
+#      title: "Regime Threshold"
+#     minval: 1.0
+#     maxval: 20.0
+#       step: 0.5
+#      group: "Quantum Regime Detection"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showRegimeBG]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Regime Background"
+#      group: "Quantum Regime Detection"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showQuantumZones]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Quantum Zones"
+#      group: "Quantum Regime Detection"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.quantumSensitivity]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 3
+#      title: "Quantum Sensitivity"
+#     minval: 1
+#     maxval: 5
+#      group: "Quantum Regime Detection"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showDivergence]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Divergences"
+#      group: "Neural Divergence Detection"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.pivotLookback]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 5
+#      title: "Pivot Lookback"
+#     minval: 2
+#     maxval: 15
+#      group: "Neural Divergence Detection"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.maxDivBars]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 50
+#      title: "Max Divergence Bars"
+#     minval: 10
+#     maxval: 100
+#      group: "Neural Divergence Detection"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showHiddenDiv]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Hidden Divergences"
+#      group: "Neural Divergence Detection"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.divStrengthThresh]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.5
+#      title: "Divergence Strength Threshold"
+#     minval: 0.1
+#     maxval: 2.0
+#       step: 0.1
+#      group: "Neural Divergence Detection"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showMultiLayer]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Multi-Layer RSI"
+#      group: "Multi-Dimensional Analysis"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.fastLength]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 7
+#      title: "Fast RSI Length"
+#     minval: 2
+#     maxval: 20
+#      group: "Multi-Dimensional Analysis"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.slowLength]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 21
+#      title: "Slow RSI Length"
+#     minval: 10
+#     maxval: 50
+#      group: "Multi-Dimensional Analysis"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.ultraFastLength]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 3
+#      title: "Ultra-Fast RSI Length"
+#     minval: 2
+#     maxval: 10
+#      group: "Multi-Dimensional Analysis"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showMomentumVortex]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Momentum Vortex"
+#      group: "Multi-Dimensional Analysis"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showMomentumBars]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Momentum Histogram"
+#      group: "Visual Effects"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showDashboard]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Dashboard"
+#      group: "Visual Effects"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.histogramWidth]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 2
+#      title: "Histogram Width"
+#     minval: 1
+#     maxval: 5
+#      group: "Visual Effects"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showGlowEffect]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Glow Effects"
+#      group: "Visual Effects"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showPulseEffect]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Pulse Animation"
+#      group: "Visual Effects"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.colorScheme]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "Quantum"
+#      title: "Color Scheme"
+#      group: "Visual Effects"
+#    confirm: false
+#    options: ('Quantum', 'Neon', 'Plasma', 'Monochrome')
+# Change here to modify the input value
+#value =
+
+[inputs.showMomentumBursts]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Momentum Bursts"
+#      group: "Advanced Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.burstThreshold]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 3.0
+#      title: "Burst Threshold"
+#     minval: 1.0
+#     maxval: 10.0
+#       step: 0.5
+#      group: "Advanced Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showMomentumFlow]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Momentum Flow"
+#      group: "Advanced Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.flowLength]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 10
+#      title: "Flow Length"
+#     minval: 5
+#     maxval: 30
+#      group: "Advanced Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =

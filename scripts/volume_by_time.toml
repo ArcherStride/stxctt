@@ -1,0 +1,109 @@
+# Indicator / Strategy / Library Settings
+
+[script]
+#overlay = false
+#format = "volume"
+#precision =
+#scale =
+#pyramiding = 1
+#calc_on_order_fills = false
+#calc_on_every_tick = false
+#calc_on_every_history_tick = false
+#max_bars_back = 0
+#timeframe =
+#timeframe_gaps = true
+#explicit_plot_zorder = false
+#max_lines_count = 50
+#max_labels_count = 50
+#max_boxes_count = 50
+#calc_bars_count = 0
+#max_polylines_count = 50
+#dynamic_requests = false
+#behind_chart = true
+#backtest_fill_limits_assumption = 0
+#default_qty_type = "percent_of_equity"
+#default_qty_value = 100
+#initial_capital = 100000
+#currency = "NONE"
+#slippage = 0
+#commission_type = "percent"
+#commission_value = 0.0
+#process_orders_on_close = false
+#close_entries_rule = "FIFO"
+#margin_long = 100.0
+#margin_short = 100.0
+#risk_free_rate = 2.0
+#use_bar_magnifier = true
+#fill_orders_on_standard_ohlc = false
+
+# Input Settings
+
+[inputs.avgType]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "Average"
+#      title: "Analysis Type"
+#    confirm: false
+#    options: ('Average', 'Median')
+# Change here to modify the input value
+#value =
+
+[inputs.sz]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 0
+#      title: "Length (Days)"
+#    tooltip: "Averaging Length\nSet Value to 0 for Max Analysis Length"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.bidi]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: false
+#      title: "Bi-Directional"
+#    tooltip: "Enable Bi-Directional Display\nBearish Volume will be negative, Bullish Volume will be positive."
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.upCol]
+# Input metadata, cannot be modified
+# input_type: "color"
+#     defval: "Color("#089981FF")"
+#      title: "Bullish Color"
+#      group: "Style"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.downCol]
+# Input metadata, cannot be modified
+# input_type: "color"
+#     defval: "Color("#F23645FF")"
+#      title: "Bearish Color"
+#      group: "Style"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.upVolCol]
+# Input metadata, cannot be modified
+# input_type: "color"
+#     defval: "Color("#787B8666")"
+#      title: "Up Volume Color"
+#      group: "Style"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.downVolCol]
+# Input metadata, cannot be modified
+# input_type: "color"
+#     defval: "Color("#363A4566")"
+#      title: "Down Volume Color"
+#      group: "Style"
+#    confirm: false
+# Change here to modify the input value
+#value =

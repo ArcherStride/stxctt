@@ -1,0 +1,132 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Indicator / Strategy / Library Settings
+
+[script]
+#overlay = true
+#format = "inherit"
+#precision =
+#scale =
+#pyramiding = 1
+#calc_on_order_fills = false
+#calc_on_every_tick = false
+#calc_on_every_history_tick = false
+#max_bars_back = 0
+#timeframe =
+#timeframe_gaps = true
+#explicit_plot_zorder = false
+#max_lines_count = 500
+#max_labels_count = 500
+#max_boxes_count = 500
+#calc_bars_count = 0
+#max_polylines_count = 50
+#dynamic_requests = false
+#behind_chart = true
+#backtest_fill_limits_assumption = 0
+#default_qty_type = "percent_of_equity"
+#default_qty_value = 100
+#initial_capital = 100000
+#currency = "NONE"
+#slippage = 0
+#commission_type = "percent"
+#commission_value = 0.0
+#process_orders_on_close = false
+#close_entries_rule = "FIFO"
+#margin_long = 100.0
+#margin_short = 100.0
+#risk_free_rate = 2.0
+#use_bar_magnifier = true
+#fill_orders_on_standard_ohlc = false
+
+# Input Settings
+
+[inputs.lookback]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 200
+#      title: "Lookback Period"
+#     minval: 10
+#    tooltip: "Number of recent bars to cluster and analyze."
+#      group: "Clustering Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.kInput]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 5
+#      title: "Number of Clusters"
+#     minval: 2
+#     maxval: 10
+#    tooltip: "How many distinct price groups (clusters) to detect."
+#      group: "Clustering Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.iters]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 50
+#      title: "K-Means Iterations"
+#     minval: 5
+#     maxval: 50
+#      group: "Clustering Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.rowsInput]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 20
+#      title: "Rows per Cluster VP"
+#     minval: 2
+#    tooltip: "Number of histogram bins for each individual cluster's volume profile."
+#      group: "Volume Profile Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.vpWidth]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 40
+#      title: "Max VP Width (Bars)"
+#     minval: 5
+#      group: "Volume Profile Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.vpOffset]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 10
+#      title: "VP Offset"
+#      group: "Volume Profile Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showDots]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Highlight Price Dots"
+#    tooltip: "Limited by TradingView's label counts. Volume labels take priority."
+#      group: "Volume Profile Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.dotSizeInput]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "small"
+#      title: "Dot Size"
+#      group: "Volume Profile Settings"
+#    confirm: false
+#    options: ('tiny', 'small', 'normal', 'large', 'huge')
+# Change here to modify the input value
+#value =

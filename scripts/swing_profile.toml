@@ -1,0 +1,188 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Indicator / Strategy / Library Settings
+
+[script]
+#overlay = true
+#format = "inherit"
+#precision =
+#scale =
+#pyramiding = 1
+#calc_on_order_fills = false
+#calc_on_every_tick = false
+#calc_on_every_history_tick = false
+#max_bars_back = 5000
+#timeframe =
+#timeframe_gaps = true
+#explicit_plot_zorder = false
+#max_lines_count = 50
+#max_labels_count = 500
+#max_boxes_count = 500
+#calc_bars_count = 2000
+#max_polylines_count = 50
+#dynamic_requests = false
+#behind_chart = true
+#backtest_fill_limits_assumption = 0
+#default_qty_type = "percent_of_equity"
+#default_qty_value = 100
+#initial_capital = 100000
+#currency = "NONE"
+#slippage = 0
+#commission_type = "percent"
+#commission_value = 0.0
+#process_orders_on_close = false
+#close_entries_rule = "FIFO"
+#margin_long = 100.0
+#margin_short = 100.0
+#risk_free_rate = 2.0
+#use_bar_magnifier = true
+#fill_orders_on_standard_ohlc = false
+
+# Input Settings
+
+[inputs.swingLen]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 50
+#      title: "Swing Length"
+#     minval: 10
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.swingColorUp]
+# Input metadata, cannot be modified
+# input_type: "color"
+#     defval: "Color("#00E676FF")"
+#      title: "▲"
+#     inline: "colors"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.swingColorDown]
+# Input metadata, cannot be modified
+# input_type: "color"
+#     defval: "Color("#FF9800FF")"
+#      title: "▼"
+#     inline: "colors"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showProfile]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Profile"
+#      group: "Swing Volume Profile"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showHeatMap]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: false
+#      title: "HeatMap"
+#      group: "Swing Volume Profile"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showZigZag]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "ZigZag"
+#     inline: "Zz"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.zigZagStyleInput]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "Dotted"
+#      title: ""
+#     inline: "Zz"
+#    confirm: false
+#    options: ('Dotted', 'Dashed', 'Solid')
+# Change here to modify the input value
+#value =
+
+[inputs.showPOC]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "PoC"
+#    tooltip: ""
+#     inline: "Poc"
+#      group: "Point of Control"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.pocWidthInput]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 2
+#      title: ""
+#     inline: "Poc"
+#      group: "Point of Control"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.pocColor]
+# Input metadata, cannot be modified
+# input_type: "color"
+#     defval: "Color("#F23645FF")"
+#      title: ""
+#     inline: "Poc"
+#      group: "Point of Control"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.dataSizeInput]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "Small"
+#      title: "Data Size"
+#    confirm: false
+#    options: ('Tiny', 'Small', 'Normal', 'Large', 'Huge')
+# Change here to modify the input value
+#value =
+
+[inputs.maTypeInput]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "None"
+#      title: "Type"
+#      group: "Moving Average"
+#    confirm: false
+#    options: ('None', 'SMA', 'EMA', 'SMMA (RMA)', 'WMA', 'VWMA')
+#    display: 0
+# Change here to modify the input value
+#value =
+
+[inputs.maLengthInput]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 25
+#      title: "Length"
+#      group: "Moving Average"
+#    confirm: false
+#    display: 0
+# Change here to modify the input value
+#value =
+
+[inputs.src]
+# Input metadata, cannot be modified
+# input_type: "source"
+#     defval: "close"
+#      title: "Source"
+#      group: "Moving Average"
+#    confirm: false
+# Change here to modify the input value
+#value =

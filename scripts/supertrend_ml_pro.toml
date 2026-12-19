@@ -1,0 +1,881 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Indicator / Strategy / Library Settings
+
+[script]
+#overlay = true
+#format = "inherit"
+#precision =
+#scale =
+#pyramiding = 1
+#calc_on_order_fills = false
+#calc_on_every_tick = false
+#calc_on_every_history_tick = false
+#max_bars_back = 0
+#timeframe =
+#timeframe_gaps = true
+#explicit_plot_zorder = false
+#max_lines_count = 500
+#max_labels_count = 500
+#max_boxes_count = 50
+#calc_bars_count = 0
+#max_polylines_count = 50
+#dynamic_requests = false
+#behind_chart = true
+#backtest_fill_limits_assumption = 0
+#default_qty_type = "percent_of_equity"
+#default_qty_value = 100
+#initial_capital = 100000
+#currency = "NONE"
+#slippage = 0
+#commission_type = "percent"
+#commission_value = 0.0
+#process_orders_on_close = false
+#close_entries_rule = "FIFO"
+#margin_long = 100.0
+#margin_short = 100.0
+#risk_free_rate = 2.0
+#use_bar_magnifier = true
+#fill_orders_on_standard_ohlc = false
+
+# Input Settings
+
+[inputs.autoTuneInput]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Auto-Tune Parameters"
+#      group: "⚙️ Main Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.atrLengthInput]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 13
+#      title: "ATR Length (manual)"
+#     minval: 1
+#     maxval: 200
+#      group: "⚙️ Main Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.baseMultInput]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 2.5
+#      title: "Base Multiplier (manual)"
+#     minval: 0.5
+#     maxval: 8.0
+#       step: 0.1
+#      group: "⚙️ Main Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.profileLookback]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 100
+#      title: "Profiling Lookback"
+#     minval: 50
+#     maxval: 500
+#       step: 10
+#      group: "🧠 Adaptive Engine"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.regimeSensitivity]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 1.0
+#      title: "Regime Sensitivity"
+#     minval: 0.5
+#     maxval: 2.0
+#       step: 0.1
+#      group: "🧠 Adaptive Engine"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showProfileInput]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Instrument Profile"
+#      group: "🧠 Adaptive Engine"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.useMTF]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Multi-Timeframe Confluence"
+#    tooltip: "Check if the higher timeframe trend agrees."
+#      group: "📐 Multi-Timeframe"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.mtfMode]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "Auto"
+#      title: "HTF Selection"
+#      group: "📐 Multi-Timeframe"
+#    confirm: false
+#    options: ('Auto', 'Manual')
+# Change here to modify the input value
+#value =
+
+[inputs.mtfManual]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "240"
+#      title: "Manual HTF"
+#      group: "📐 Multi-Timeframe"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.mtfStrictness]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "Moderate"
+#      title: "MTF Strictness"
+#      group: "📐 Multi-Timeframe"
+#    confirm: false
+#    options: ('Loose', 'Moderate', 'Strict')
+# Change here to modify the input value
+#value =
+
+[inputs.useMLFilter]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: false
+#      title: "Enable ML Signal Filter"
+#      group: "🤖 ML Signal Filter"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.mlGateInput]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 21.0
+#      title: "Confidence Gate"
+#     minval: 10.0
+#     maxval: 90.0
+#       step: 5.0
+#      group: "🤖 ML Signal Filter"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.selfLearnInput]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Self-Learning Gate"
+#      group: "🤖 ML Signal Filter"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.evalHorizon]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 15
+#      title: "Evaluation Horizon (bars)"
+#     minval: 5
+#     maxval: 50
+#      group: "🤖 ML Signal Filter"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showMLDebug]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: false
+#      title: "Show ML Score on Signals"
+#      group: "🤖 ML Signal Filter"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w1_momentum]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.15
+#      title: "W1: Momentum (RSI)"
+#     minval: -1.0
+#     maxval: 1.0
+#       step: 0.01
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w2_volume]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.08
+#      title: "W2: Volume Surge"
+#     minval: -1.0
+#     maxval: 1.0
+#       step: 0.01
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w3_trend]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.15
+#      title: "W3: Trend (ER)"
+#     minval: -1.0
+#     maxval: 1.0
+#       step: 0.01
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w4_volatility]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: -0.08
+#      title: "W4: Vol Shock"
+#     minval: -1.0
+#     maxval: 1.0
+#       step: 0.01
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w5_distance]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.1
+#      title: "W5: Band Distance"
+#     minval: -1.0
+#     maxval: 1.0
+#       step: 0.01
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w6_macd]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.08
+#      title: "W6: MACD"
+#     minval: -1.0
+#     maxval: 1.0
+#       step: 0.01
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w7_structure]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.08
+#      title: "W7: Price Structure"
+#     minval: -1.0
+#     maxval: 1.0
+#       step: 0.01
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w8_regime]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.04
+#      title: "W8: Regime"
+#     minval: -1.0
+#     maxval: 1.0
+#       step: 0.01
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w9_mtf]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.12
+#      title: "W9: MTF Confluence"
+#     minval: -1.0
+#     maxval: 1.0
+#       step: 0.01
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w10_adx]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.1
+#      title: "W10: ADX Strength"
+#     minval: -1.0
+#     maxval: 1.0
+#       step: 0.01
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w11_divergence]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.08
+#      title: "W11: RSI Divergence"
+#     minval: -1.0
+#     maxval: 1.0
+#       step: 0.01
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w12_volprofile]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.06
+#      title: "W12: Vol Profile Zone"
+#     minval: -1.0
+#     maxval: 1.0
+#       step: 0.01
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w13_session]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.04
+#      title: "W13: Session Quality"
+#     minval: -1.0
+#     maxval: 1.0
+#       step: 0.01
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.w_bias]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.0
+#      title: "Bias"
+#     minval: -50.0
+#     maxval: 50.0
+#       step: 1.0
+#      group: "🤖 ML Weights (advanced)"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.cushionInput]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 0.15
+#      title: "Flip Cushion ×ATR"
+#     minval: 0.0
+#     maxval: 1.0
+#       step: 0.05
+#      group: "🔍 Filters"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.cooldownInput]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 3
+#      title: "Signal Cooldown"
+#     minval: 0
+#     maxval: 20
+#      group: "🔍 Filters"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.useMomentumInput]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Momentum Filter (RSI)"
+#      group: "🔍 Filters"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.rsiLengthInput]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 13
+#      title: "RSI Length"
+#     minval: 2
+#     maxval: 50
+#      group: "🔍 Filters"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.rsiThreshInput]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 45.0
+#      title: "RSI Threshold"
+#     minval: 30.0
+#     maxval: 60.0
+#       step: 1.0
+#      group: "🔍 Filters"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.useVolumeInput]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: false
+#      title: "Volume Filter"
+#      group: "🔍 Filters"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.volMultInput]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 1.2
+#      title: "Volume Multiplier"
+#     minval: 0.5
+#     maxval: 3.0
+#       step: 0.1
+#      group: "🔍 Filters"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.useSessionFilter]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: false
+#      title: "Enable Session Filter"
+#      group: "🕐 Session Filter"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.sessionTimezone]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "UTC"
+#      title: "Timezone"
+#      group: "🕐 Session Filter"
+#    confirm: false
+#    options: ('UTC', 'America/New_York', 'Europe/London', 'Asia/Tokyo')
+# Change here to modify the input value
+#value =
+
+[inputs.sessionKillStart]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 21
+#      title: "Kill Zone Start (hour)"
+#     minval: 0
+#     maxval: 23
+#      group: "🕐 Session Filter"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.sessionKillEnd]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 1
+#      title: "Kill Zone End (hour)"
+#     minval: 0
+#     maxval: 23
+#      group: "🕐 Session Filter"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.useTPSL]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Enable TP/SL System"
+#      group: "🎯 TP / SL"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.slMode]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "Band"
+#      title: "Stop Loss Mode"
+#    tooltip: "ATR: adaptive to volatility\nBand: SuperTrend band as stop (recommended)\nFixed %: percentage from entry"
+#      group: "🎯 TP / SL"
+#    confirm: false
+#    options: ('ATR', 'Band', 'Fixed %')
+# Change here to modify the input value
+#value =
+
+[inputs.slAtrMult]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 1.5
+#      title: "SL ATR Multiplier"
+#     minval: 0.5
+#     maxval: 5.0
+#       step: 0.1
+#    tooltip: "Used when SL Mode = ATR"
+#      group: "🎯 TP / SL"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.slFixedPct]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 2.0
+#      title: "SL Fixed %"
+#     minval: 0.1
+#     maxval: 10.0
+#       step: 0.1
+#    tooltip: "Used when SL Mode = Fixed %"
+#      group: "🎯 TP / SL"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.tpLevels]
+# Input metadata, cannot be modified
+# input_type: "int"
+#     defval: 3
+#      title: "Take Profit Levels"
+#     minval: 1
+#     maxval: 3
+#      group: "🎯 TP / SL"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.tp1Mult]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 2
+#      title: "TP1 ATR Multiplier"
+#     minval: 0.5
+#     maxval: 10.0
+#       step: 0.1
+#      group: "🎯 TP / SL"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.tp2Mult]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 4
+#      title: "TP2 ATR Multiplier"
+#     minval: 1.0
+#     maxval: 15.0
+#       step: 0.1
+#      group: "🎯 TP / SL"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.tp3Mult]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 6
+#      title: "TP3 ATR Multiplier"
+#     minval: 1.5
+#     maxval: 20.0
+#       step: 0.1
+#      group: "🎯 TP / SL"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.useTrailing]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Trailing Stop"
+#    tooltip: "After entry, trail the SL behind price"
+#      group: "🎯 TP / SL"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.trailMode]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "Band"
+#      title: "Trail Mode"
+#    tooltip: "ATR: trail at fixed ATR distance from price\nBand: use SuperTrend band as trailing stop (recommended)\nATR → Band: start with tight ATR stop, switch to band when it catches up"
+#      group: "🎯 TP / SL"
+#    confirm: false
+#    options: ('ATR', 'Band', 'ATR → Band')
+# Change here to modify the input value
+#value =
+
+[inputs.trailAtrMult]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 1.2
+#      title: "Trail ATR Multiplier"
+#     minval: 0.3
+#     maxval: 5.0
+#       step: 0.1
+#    tooltip: "Distance of trailing stop from price, in ATR.\nUsed in ATR and ATR → Band modes"
+#      group: "🎯 TP / SL"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showTPSLLines]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show TP/SL Lines"
+#      group: "🎯 TP / SL"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.tpslLabelSize]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "Small"
+#      title: "TP/SL Label Size"
+#    tooltip: "Size of the TP/SL price labels and hit markers"
+#      group: "🎯 TP / SL"
+#    confirm: false
+#    options: ('Tiny', 'Small', 'Normal')
+# Change here to modify the input value
+#value =
+
+[inputs.showRR]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: false
+#      title: "Show R:R on Entry"
+#    tooltip: "Display Risk:Reward ratio label at signal"
+#      group: "🎯 TP / SL"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.themeInput]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "Auto"
+#      title: "Theme"
+#      group: "🎨 Visual Settings"
+#    confirm: false
+#    options: ('Auto', 'Dark', 'Light')
+# Change here to modify the input value
+#value =
+
+[inputs.showSignalsInput]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Long/Short Signals"
+#      group: "🎨 Visual Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showFilteredInput]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: false
+#      title: "Show Filtered Flips"
+#      group: "🎨 Visual Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showMLRejected]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: false
+#      title: "Show ML-Rejected Signals"
+#      group: "🎨 Visual Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showBandInput]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show SuperTrend Band"
+#      group: "🎨 Visual Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showFillInput]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Gradient Fill"
+#      group: "🎨 Visual Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showStrengthBgInput]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: false
+#      title: "Show Trend Background"
+#      group: "🎨 Visual Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showWatermarkInput]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Watermark"
+#      group: "🎨 Visual Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showRegimeBadge]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: false
+#      title: "Show Regime Badge"
+#      group: "🎨 Visual Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showDivergence]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: false
+#      title: "Show Divergence Dots"
+#      group: "🎨 Visual Settings"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.showDashInput]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: true
+#      title: "Show Dashboard"
+#      group: "📊 Dashboard"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.dashPosStr]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "Top Right"
+#      title: "Dashboard Position"
+#      group: "📊 Dashboard"
+#    confirm: false
+#    options: ('Top Left', 'Top Right', 'Bottom Left', 'Bottom Right')
+# Change here to modify the input value
+#value =
+
+[inputs.dashFontSize]
+# Input metadata, cannot be modified
+# input_type: "string"
+#     defval: "Small"
+#      title: "Dashboard Font Size"
+#      group: "📊 Dashboard"
+#    confirm: false
+#    options: ('Small', 'Normal', 'Large')
+# Change here to modify the input value
+#value =
+
+[inputs.webhookInput]
+# Input metadata, cannot be modified
+# input_type: "bool"
+#     defval: false
+#      title: "Webhook JSON Format"
+#      group: "🔔 Alerts"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.bullColorInput]
+# Input metadata, cannot be modified
+# input_type: "color"
+#     defval: "Color("#00E676FF")"
+#      title: "Bull"
+#     inline: "colors"
+#      group: "🎨 Colors"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.bearColorInput]
+# Input metadata, cannot be modified
+# input_type: "color"
+#     defval: "Color("#FF5252FF")"
+#      title: "Bear"
+#     inline: "colors"
+#      group: "🎨 Colors"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.minMultInput]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 1.0
+#      title: "Min Adaptive Mult"
+#     minval: 0.3
+#     maxval: 5.0
+#       step: 0.1
+#      group: "🔧 Advanced"
+#    confirm: false
+# Change here to modify the input value
+#value =
+
+[inputs.maxMultInput]
+# Input metadata, cannot be modified
+# input_type: "float"
+#     defval: 5.0
+#      title: "Max Adaptive Mult"
+#     minval: 2.0
+#     maxval: 10.0
+#       step: 0.5
+#      group: "🔧 Advanced"
+#    confirm: false
+# Change here to modify the input value
+#value =
